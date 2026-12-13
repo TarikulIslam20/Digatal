@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md. Tarikul Islam | Digital Marketing Specialist & Growth Strategist</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Bebas Neue (Display matching hero typography) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Bebas Neue"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        jet: {
+                            950: '#050505',
+                            900: '#0A0A0A',
+                            800: '#121212',
+                            700: '#1A1A1A',
+                        },
+                        crimson: {
+                            500: '#E11D2E',
+                            600: '#C81010',
+                            700: '#990B0B',
+                            900: '#3B0505',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar and subtle utilities */
+        body {
+            background-color: #050505;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C81010;
+        }
+        .crimson-glow {
+            box-shadow: 0 0 60px -15px rgba(200, 16, 16, 0.35);
+        }
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(225, 29, 46, 0.5);
+            box-shadow: 0 15px 35px -10px rgba(200, 16, 16, 0.2);
+        }
+        /* Range slider styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #262626;
+            height: 0.45rem;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #E11D2E;
+            height: 1.25rem;
+            width: 1.25rem;
+            border-radius: 999px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 12px rgba(225, 29, 46, 0.8);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-crimson-600 selection:text-white">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-50 bg-jet-950/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-crimson-500 to-crimson-700 flex items-center justify-center font-display text-2xl tracking-wider text-white shadow-lg shadow-crimson-600/30 group-hover:scale-105 transition-transform">
+                        MT
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display text-xl sm:text-2xl tracking-wider leading-none text-white">MD. TARIKUL ISLAM</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-neutral-400 hidden sm:block">Growth Strategist</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300">
+                    <a href="#expertise" class="hover:text-white transition-colors">Expertise</a>
+                    <a href="#case-studies" class="hover:text-white transition-colors">Case Studies</a>
+                    <a href="#roas-calculator" class="hover:text-white transition-colors">ROAS Estimator</a>
+                    <a href="#process" class="hover:text-white transition-colors">Process</a>
+                    <a href="#testimonials" class="hover:text-white transition-colors">Results</a>
+                </nav>
+
+                <!-- Status & CTA -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-jet-800 border border-white/10 text-xs font-medium text-neutral-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>AVAILABLE FOR PROJECTS</span>
+                    </div>
+                    <a href="#contact" class="px-4 sm:px-5 py-2.5 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-white text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-lg shadow-crimson-600/25 active:scale-95">
+                        Book Strategy Call
+                    </a>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-jet-800">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-jet-900 border-b border-white/10 px-4 pt-2 pb-5 space-y-2">
+            <a href="#expertise" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-neutral-200 hover:bg-jet-800">Expertise</a>
+            <a href="#case-studies" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-neutral-200 hover:bg-jet-800">Case Studies</a>
+            <a href="#roas-calculator" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-neutral-200 hover:bg-jet-800">ROAS Estimator</a>
+            <a href="#process" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-neutral-200 hover:bg-jet-800">Process</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-crimson-500 hover:bg-jet-800">Start a Project &rarr;</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION FEATURING THE PROVIDED BANNER IMAGE -->
+    <section id="top" class="relative pt-4 sm:pt-8 pb-16 sm:pb-24 overflow-hidden">
+        <!-- Ambient Radial Crimson Glow -->
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-5xl h-[420px] bg-crimson-600/20 blur-[130px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Hero Banner Frame showcasing image_2ba07922.jpg cleanly in full aspect ratio -->
+            <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 bg-jet-900 crimson-glow group">
+                <img 
+                    src="image_2ba07922.jpg" 
+                    alt="Md. Tarikul Islam - Digital Marketing Specialist & Growth Strategist Portfolio Banner"
+                    class="w-full h-auto object-cover block select-none"
+                    onerror="this.onerror=null; this.src='https://placehold.co/1600x900/0A0A0A/C81010?text=MD.+TARIKUL+ISLAM+%7C+DIGITAL+MARKETING+PORTFOLIO';"
+                />
+                <!-- Subtle bottom vignette blend into page background -->
+                <div class="absolute inset-x-0 bottom-0 h-12 sm:h-20 bg-gradient-to-t from-jet-950/90 via-jet-950/30 to-transparent pointer-events-none"></div>
+            </div>
+
+            <!-- Interactive Action Bar directly beneath the Hero Image -->
+            <div class="mt-6 sm:mt-8 bg-jet-900/90 border border-white/10 rounded-2xl p-4 sm:p-6 backdrop-blur-md flex flex-col lg:flex-row items-center justify-between gap-5">
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-6 text-xs sm:text-sm text-neutral-300">
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-crimson-900/40 border border-crimson-600/40 text-crimson-500 font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-crimson-500 animate-ping"></span>
+                        Available Worldwide
+                    </span>
+                    <span class="hidden sm:inline text-neutral-600">|</span>
+                    <span class="font-medium text-white">Meta Ads &bull; Instagram Growth &bull; SEO &bull; Website Launches</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+                    <a href="#case-studies" class="flex-1 sm:flex-initial text-center px-6 py-3 rounded-xl bg-jet-800 hover:bg-jet-700 border border-white/15 text-white font-semibold text-sm transition-all">
+                        Explore 40+ Campaigns
+                    </a>
+                    <a href="#contact" class="flex-1 sm:flex-initial text-center px-6 py-3 rounded-xl bg-gradient-to-r from-crimson-600 to-crimson-500 hover:from-crimson-500 hover:to-crimson-600 text-white font-semibold text-sm shadow-lg shadow-crimson-600/30 transition-all flex items-center justify-center gap-2">
+                        <span>Scale Your Brand</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE EXPERTISE / SERVICES SECTION -->
+    <section id="expertise" class="py-16 sm:py-24 bg-jet-900/50 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6 reveal">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-crimson-500 font-semibold text-xs uppercase tracking-[0.2em] mb-3">
+                        <span class="w-6 h-[2px] bg-crimson-500"></span>
+                        Core Disciplines
+                    </div>
+                    <h2 class="font-display text-4xl sm:text-6xl tracking-wide text-white leading-none">
+                        HIGH-PERFORMANCE <span class="text-crimson-500">GROWTH ENGINE</span>
+                    </h2>
+                </div>
+                <p class="text-neutral-400 max-w-md text-sm sm:text-base leading-relaxed">
+                    Turning data into profitable digital growth through precision paid acquisition, organic search dominance, and conversion-focused launches.
+                </p>
+            </div>
+
+            <!-- 4 Core Services Grid matching Hero Summary -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1: Facebook Ads -->
+                <div class="reveal card-hover bg-jet-900 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-crimson-600/15 border border-crimson-500/30 flex items-center justify-center text-crimson-500 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl tracking-wide text-white mb-3">FACEBOOK &amp; META ADS</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                            Full-funnel Meta advertising engineered for maximum ROAS. From pixel architecture and CAPI tracking to high-converting creative testing and horizontal scaling.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+                        <span class="text-neutral-400">Benchmark ROAS</span>
+                        <span class="font-bold text-crimson-500">4.2x – 6.5x</span>
+                    </div>
+                </div>
+
+                <!-- Service 2: Instagram Growth -->
+                <div class="reveal card-hover bg-jet-900 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-crimson-600/15 border border-crimson-500/30 flex items-center justify-center text-crimson-500 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl tracking-wide text-white mb-3">INSTAGRAM GROWTH</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                            Organic authority building paired with targeted Reels &amp; Story funnels that convert passive scrollers into loyal brand advocates and repeat buyers.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+                        <span class="text-neutral-400">Avg. Engagement Lift</span>
+                        <span class="font-bold text-crimson-500">+215%</span>
+                    </div>
+                </div>
+
+                <!-- Service 3: SEO Optimization -->
+                <div class="reveal card-hover bg-jet-900 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-crimson-600/15 border border-crimson-500/30 flex items-center justify-center text-crimson-500 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl tracking-wide text-white mb-3">SEO OPTIMIZATION</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                            Technical site audits, high-intent keyword mapping, on-page architecture, and authoritative backlink strategies that compound free organic traffic month over month.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+                        <span class="text-neutral-400">Organic Traffic Growth</span>
+                        <span class="font-bold text-crimson-500">+340% YoY</span>
+                    </div>
+                </div>
+
+                <!-- Service 4: New Website Opening & Launch -->
+                <div class="reveal card-hover bg-jet-900 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-crimson-600/15 border border-crimson-500/30 flex items-center justify-center text-crimson-500 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl tracking-wide text-white mb-3">WEBSITE OPENING &amp; LAUNCH</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                            End-to-end digital storefront rollouts: CRO landing pages, GA4 &amp; Tag Manager setup, pre-launch hype sequences, and day-one traffic acquisition bursts.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+                        <span class="text-neutral-400">Websites Launched</span>
+                        <span class="font-bold text-crimson-500">40+ Projects</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED CASE STUDIES SECTION -->
+    <section id="case-studies" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-14 gap-6 reveal">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-crimson-500 font-semibold text-xs uppercase tracking-[0.2em] mb-3">
+                        <span class="w-6 h-[2px] bg-crimson-500"></span>
+                        Proven Track Record
+                    </div>
+                    <h2 class="font-display text-4xl sm:text-6xl tracking-wide text-white leading-none">
+                        SELECTED <span class="text-crimson-500">CAMPAIGN RESULTS</span>
+                    </h2>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="flex flex-wrap gap-2" id="case-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-crimson-600 text-white transition-all">All Campaigns</button>
+                    <button data-filter="ads" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-jet-800 text-neutral-300 hover:text-white border border-white/10 transition-all">Meta &amp; IG Ads</button>
+                    <button data-filter="seo" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-jet-800 text-neutral-300 hover:text-white border border-white/10 transition-all">SEO Growth</button>
+                    <button data-filter="launch" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-jet-800 text-neutral-300 hover:text-white border border-white/10 transition-all">Website Launch</button>
+                </div>
+            </div>
+
+            <!-- Case Study Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="case-grid">
+                <!-- Case 1 -->
+                <article data-category="ads" class="case-card reveal card-hover bg-jet-900 border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="p-6 sm:p-7 bg-gradient-to-br from-crimson-900/40 via-jet-900 to-jet-900 border-b border-white/10">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-crimson-600/20 border border-crimson-500/40 text-crimson-500 text-[11px] font-bold uppercase tracking-wider">Facebook &amp; IG Scaling</span>
+                                <span class="font-display text-3xl text-white">5.4X <span class="text-sm text-crimson-500">ROAS</span></span>
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl tracking-wide text-white">URBAN THREADS APPAREL</h3>
+                            <p class="text-xs text-neutral-400 mt-1">Direct-to-Consumer Fashion E-Commerce</p>
+                        </div>
+                        <div class="p-6 sm:p-7">
+                            <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                                Restructured Meta ad account using Advantage+ Shopping Campaigns, dynamic catalog retargeting, and UGC hook variations, scaling monthly revenue while cutting CPA by 38%.
+                            </p>
+                            <div class="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-jet-950 border border-white/5 text-center">
+                                <div>
+                                    <div class="font-display text-xl sm:text-2xl text-white">$142K</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-neutral-400">90-Day Rev</div>
+                                </div>
+                                <div class="border-x border-white/10">
+                                    <div class="font-display text-xl sm:text-2xl text-crimson-500">-38%</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-neutral-400">CPA Drop</div>
+                                </div>
+                                <div>
+                                    <div class="font-display text-xl sm:text-2xl text-white">5.4x</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-neutral-400">Blended ROAS</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-7 pb-6">
+                        <button onclick="openCaseModal('Urban Threads Apparel', 'Facebook & Instagram Ads Scaling', '5.4x ROAS', 'Faced rising CPAs and creative fatigue on Meta Ads. Implemented a 3-tier full-funnel structure, server-side Conversions API, and weekly hook testing on Instagram Reels. Scaled ad spend 3x while maintaining a 5.4x return on ad spend.')" class="w-full py-2.5 rounded-xl bg-jet-800 hover:bg-crimson-600 text-white text-xs font-semibold uppercase tracking-wider transition-colors border border-white/10">
+                            Inspect Campaign Breakdown &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Case 2 -->
+                <article data-category="launch" class="case-card reveal card-hover bg-jet-900 border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="p-6 sm:p-7 bg-gradient-to-br from-crimson-900/40 via-jet-900 to-jet-900 border-b border-white/10">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-crimson-600/20 border border-crimson-500/40 text-crimson-500 text-[11px] font-bold uppercase tracking-wider">New Website Launch</span>
+                                <span class="font-display text-3xl text-white">4.6X <span class="text-sm text-crimson-500">ROAS</span></span>
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl tracking-wide text-white">VELOCE HOME &amp; LIVING</h3>
+                            <p class="text-xs text-neutral-400 mt-1">Zero-to-One Storefront Opening &amp; Launch</p>
+                        </div>
+                        <div class="p-6 sm:p-7">
+                            <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                                Led the complete go-to-market launch for a brand-new home decor website: CRO checkout audit, VIP waitlist lead ads, and launch-week omnichannel retargeting.
+                            </p>
+                            <div class="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-jet-950 border border-white/5 text-center">
+                                <div>
+                                    <div class="font-display text-xl sm:text-2xl text-white">3,850</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-neutral-400">Waitlist Leads</div>
+                                </div>
+                                <div class="border-x border-white/10">
+                                    <div class="font-display text-xl sm:text-2xl text-crimson-500">4.1%</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-neutral-400">Store Conv.</div>
+                                </div>
+                                <div>
+                                    <div class="font-display text-xl sm:text-2xl text-white">$68K</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-neutral-400">Launch Month</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-7 pb-6">
+                        <button onclick="openCaseModal('Veloce Home & Living', 'New Website Opening & Launch Strategy', '4.6x Launch ROAS', 'Executed a 30-day pre-launch lead generation campaign building 3,850 warm email/SMS subscribers before opening day. Configured full GA4 e-commerce tracking and conversion-optimized product pages, generating $68,000 in the first 30 days of opening.')" class="w-full py-2.5 rounded-xl bg-jet-800 hover:bg-crimson-600 text-white text-xs font-semibold uppercase tracking-wider transition-colors border border-white/10">
+                            Inspect Campaign Breakdown &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Case 3 -->
+                <article data-category="seo" class="case-card reveal card-hover bg-jet-900 border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="p-6 sm:p-7 bg-gradient-to-br from-crimson-900/40 via-jet-900 to-jet-900 border-b border-white/10">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-crimson-600/20 border border-crimson-500/40 text-crimson-500 text-[11px] font-bold uppercase tracking-wider">SEO &amp; Organic Growth</span>
+                                <span class="font-display text-3xl text-white">+410% <span class="text-sm text-crimson-500">TRAFFIC</span></span>
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl tracking-wide text-white">APEX DENTAL &amp; WELLNESS</h3>
+                            <p class="text-xs text-neutral-400 mt-1">Multi-Location Healthcare SEO &amp; Lead Funnel</p>
+                        </div>
+                        <div class="p-6 sm:p-7">
+                            <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                                Overhauled technical Core Web Vitals, built 45+ high-intent service cluster pages, and dominated local search rankings—resulting in 190+ organic patient bookings per month.
+                            </p>
+                            <div class="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-jet-950 border border-white/5 text-center">
+                                <div>
+                                    <div class="font-display text-xl sm:text-2xl text-white">#1–3</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-neutral-400">28 Keywords</div>
+                                </div>
+                                <div class="border-x border-white/10">
+                                    <div class="font-display text-xl sm:text-2xl text-crimson-500">+410%</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-neutral-400">Organic Visits</div>
+                                </div>
+                                <div>
+                                    <div class="font-display text-xl sm:text-2xl text-white">190+</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-neutral-400">Leads / Mo</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-7 pb-6">
+                        <button onclick="openCaseModal('Apex Dental & Wellness', 'Technical SEO & Content Authority', '+410% Organic Traffic', 'Resolved crawl budget bottlenecks, implemented medical schema markup, and published intent-driven treatment guides paired with Instagram educational Reels. Organic search now delivers 190+ qualified consultation bookings every month at zero ad cost.')" class="w-full py-2.5 rounded-xl bg-jet-800 hover:bg-crimson-600 text-white text-xs font-semibold uppercase tracking-wider transition-colors border border-white/10">
+                            Inspect Campaign Breakdown &rarr;
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE ROAS & GROWTH ESTIMATOR -->
+    <section id="roas-calculator" class="py-16 sm:py-24 bg-jet-900/70 border-y border-white/10 relative overflow-hidden">
+        <div class="absolute -right-24 top-1/2 -translate-y-1/2 w-96 h-96 bg-crimson-600/15 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="inline-flex items-center gap-2 text-crimson-500 font-semibold text-xs uppercase tracking-[0.2em] mb-3">
+                        <span class="w-6 h-[2px] bg-crimson-500"></span>
+                        Interactive Projection
+                    </div>
+                    <h2 class="font-display text-4xl sm:text-6xl tracking-wide text-white leading-none mb-4">
+                        SIMULATE YOUR <span class="text-crimson-500">CAMPAIGN GROWTH</span>
+                    </h2>
+                    <p class="text-neutral-400 text-sm sm:text-base leading-relaxed mb-6">
+                        Model your potential monthly return using my <strong class="text-white">4.2x Average ROAS</strong> benchmark across 40+ managed campaigns and website launches.
+                    </p>
+                    <ul class="space-y-3 text-sm text-neutral-300">
+                        <li class="flex items-center gap-3">
+                            <span class="w-5 h-5 rounded-full bg-crimson-600/20 text-crimson-500 flex items-center justify-center text-xs font-bold">&#10003;</span>
+                            Data-backed Meta &amp; Instagram ad scaling
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-5 h-5 rounded-full bg-crimson-600/20 text-crimson-500 flex items-center justify-center text-xs font-bold">&#10003;</span>
+                            Conversion-engineered landing pages &amp; SEO lift
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-5 h-5 rounded-full bg-crimson-600/20 text-crimson-500 flex items-center justify-center text-xs font-bold">&#10003;</span>
+                            Transparent weekly attribution &amp; KPI reporting
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right Interactive Widget -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-jet-950 border border-white/15 rounded-3xl p-6 sm:p-9 shadow-2xl">
+                        <!-- Controls -->
+                        <div class="space-y-6 mb-8">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="ad-spend-slider" class="text-xs uppercase tracking-wider font-semibold text-neutral-400">Monthly Ad Budget</label>
+                                    <span id="ad-spend-display" class="font-display text-3xl text-white">$3,000</span>
+                                </div>
+                                <input id="ad-spend-slider" type="range" min="500" max="25000" step="500" value="3000" class="w-full">
+                                <div class="flex justify-between text-[11px] text-neutral-500 mt-1">
+                                    <span>$500/mo</span>
+                                    <span>$12,500/mo</span>
+                                    <span>$25,000/mo</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold text-neutral-400 mb-2.5">Campaign Focus</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="tier-selector">
+                                    <button type="button" data-roas="3.8" class="tier-btn px-3 py-2.5 rounded-xl border border-white/10 bg-jet-900 text-xs font-semibold text-neutral-300 hover:border-crimson-500/50 transition-all text-left">
+                                        <div class="text-white">New Website Launch</div>
+                                        <div class="text-[11px] text-neutral-400">Est. 3.8x ROAS</div>
+                                    </button>
+                                    <button type="button" data-roas="4.2" class="tier-btn active px-3 py-2.5 rounded-xl border border-crimson-500 bg-crimson-900/30 text-xs font-semibold text-white transition-all text-left">
+                                        <div class="text-white">Meta + IG Growth</div>
+                                        <div class="text-[11px] text-crimson-400">4.2x Avg. Benchmark</div>
+                                    </button>
+                                    <button type="button" data-roas="5.1" class="tier-btn px-3 py-2.5 rounded-xl border border-white/10 bg-jet-900 text-xs font-semibold text-neutral-300 hover:border-crimson-500/50 transition-all text-left">
+                                        <div class="text-white">Full-Funnel + SEO</div>
+                                        <div class="text-[11px] text-neutral-400">Est. 5.1x Blended</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Projected Metrics Output -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 rounded-2xl bg-gradient-to-br from-jet-900 to-crimson-900/25 border border-crimson-500/30">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Projected Revenue</div>
+                                <div id="proj-revenue" class="font-display text-3xl sm:text-4xl text-white">$12,600</div>
+                                <div class="text-[11px] text-emerald-400 mt-0.5">Monthly Gross Return</div>
+                            </div>
+                            <div class="sm:border-x sm:border-white/10 sm:px-4">
+                                <div class="text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Target ROAS</div>
+                                <div id="proj-roas" class="font-display text-3xl sm:text-4xl text-crimson-500">4.2x</div>
+                                <div class="text-[11px] text-neutral-400 mt-0.5">Return on Ad Spend</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Est. Qualified Leads / Sales</div>
+                                <div id="proj-conversions" class="font-display text-3xl sm:text-4xl text-white">210</div>
+                                <div class="text-[11px] text-neutral-400 mt-0.5">Monthly Conversions</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4-STEP GROWTH PROCESS -->
+    <section id="process" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <div class="inline-flex items-center gap-2 text-crimson-500 font-semibold text-xs uppercase tracking-[0.2em] mb-3">
+                    <span>Methodology</span>
+                </div>
+                <h2 class="font-display text-4xl sm:text-6xl tracking-wide text-white leading-none">
+                    HOW WE TURN DATA INTO <span class="text-crimson-500">PROFITABLE GROWTH</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="reveal bg-jet-900 border border-white/10 rounded-2xl p-6 relative">
+                    <span class="font-display text-5xl text-crimson-600/30 absolute top-4 right-5">01</span>
+                    <h3 class="font-display text-2xl tracking-wide text-white mt-4 mb-2">DATA &amp; FUNNEL AUDIT</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Deep-dive inspection of historical ad accounts, pixel/GA4 tracking, SEO gaps, and competitor positioning.</p>
+                </div>
+                <div class="reveal bg-jet-900 border border-white/10 rounded-2xl p-6 relative">
+                    <span class="font-display text-5xl text-crimson-600/30 absolute top-4 right-5">02</span>
+                    <h3 class="font-display text-2xl tracking-wide text-white mt-4 mb-2">CREATIVE &amp; OFFER BLUEPRINT</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Crafting scroll-stopping Meta/IG ad creatives, high-converting landing pages, and search-intent content.</p>
+                </div>
+                <div class="reveal bg-jet-900 border border-white/10 rounded-2xl p-6 relative">
+                    <span class="font-display text-5xl text-crimson-600/30 absolute top-4 right-5">03</span>
+                    <h3 class="font-display text-2xl tracking-wide text-white mt-4 mb-2">LAUNCH &amp; A/B TESTING</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Structured campaign rollouts testing hooks, audiences, and bidding models to identify winning combinations fast.</p>
+                </div>
+                <div class="reveal bg-jet-900 border border-white/10 rounded-2xl p-6 relative">
+                    <span class="font-display text-5xl text-crimson-600/30 absolute top-4 right-5">04</span>
+                    <h3 class="font-display text-2xl tracking-wide text-white mt-4 mb-2">PROFITABLE SCALING</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Aggressively scaling winning ad sets while compounding organic SEO &amp; Instagram brand equity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT TESTIMONIALS -->
+    <section id="testimonials" class="py-16 sm:py-24 bg-jet-900/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-crimson-500 font-semibold text-xs uppercase tracking-[0.2em] mb-3">
+                        <span class="w-6 h-[2px] bg-crimson-500"></span>
+                        Client Endorsements
+                    </div>
+                    <h2 class="font-display text-4xl sm:text-6xl tracking-wide text-white leading-none">
+                        TRUSTED BY <span class="text-crimson-500">AMBITIOUS FOUNDERS</span>
+                    </h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="reveal bg-jet-900 border border-white/10 rounded-2xl p-7">
+                    <div class="flex text-crimson-500 mb-4 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                        "Tarikul completely transformed our Facebook and Instagram ad performance. Within 60 days our ROAS jumped from 1.9x to 5.2x, and our cost per purchase dropped dramatically."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-crimson-600/20 border border-crimson-500/40 flex items-center justify-center font-display text-lg text-crimson-500">AR</div>
+                        <div>
+                            <div class="text-sm font-semibold text-white">Arifur Rahman</div>
+                            <div class="text-xs text-neutral-400">Founder, Urban Threads</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal bg-jet-900 border border-white/10 rounded-2xl p-7">
+                    <div class="flex text-crimson-500 mb-4 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                        "We hired Md. Tarikul Islam for our new website opening and launch campaign. His tracking setup, pre-launch funnel, and paid traffic strategy delivered immediate sales from day one."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-crimson-600/20 border border-crimson-500/40 flex items-center justify-center font-display text-lg text-crimson-500">SM</div>
+                        <div>
+                            <div class="text-sm font-semibold text-white">Sarah Mitchell</div>
+                            <div class="text-xs text-neutral-400">Director, Veloce Home</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal bg-jet-900 border border-white/10 rounded-2xl p-7">
+                    <div class="flex text-crimson-500 mb-4 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                        "Rarely do you find a marketer who understands both paid acquisition and technical SEO at this level. Our organic traffic quadrupled and our pipeline stays consistently full."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-crimson-600/20 border border-crimson-500/40 flex items-center justify-center font-display text-lg text-crimson-500">DK</div>
+                        <div>
+                            <div class="text-sm font-semibold text-white">Dr. Kamrul Hasan</div>
+                            <div class="text-xs text-neutral-400">Managing Partner, Apex Clinic</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & PROJECT INQUIRY SECTION -->
+    <section id="contact" class="py-16 sm:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-jet-900 via-jet-900 to-crimson-900/30 border border-white/15 rounded-3xl p-6 sm:p-12 lg:p-14 crimson-glow">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Left Info -->
+                    <div class="lg:col-span-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            AVAILABLE FOR PROJECTS WORLDWIDE
+                        </div>
+                        <h2 class="font-display text-4xl sm:text-6xl tracking-wide text-white leading-none mb-4">
+                            READY TO SCALE YOUR <span class="text-crimson-500">REVENUE?</span>
+                        </h2>
+                        <p class="text-neutral-300 text-sm sm:text-base leading-relaxed mb-8">
+                            Whether you're launching a brand-new website or scaling existing Facebook, Instagram, and SEO campaigns, let's build a custom growth roadmap for your business.
+                        </p>
+
+                        <div class="space-y-4 text-sm">
+                            <div class="flex items-center gap-3.5 text-neutral-300">
+                                <div class="w-10 h-10 rounded-xl bg-jet-950 border border-white/10 flex items-center justify-center text-crimson-500">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-neutral-500">Direct Email</div>
+                                    <div class="font-medium text-white">contact@professionaldigitalmarketer.com</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3.5 text-neutral-300">
+                                <div class="w-10 h-10 rounded-xl bg-jet-950 border border-white/10 flex items-center justify-center text-crimson-500">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-neutral-500">Service Coverage</div>
+                                    <div class="font-medium text-white">Global Remote Partnerships (USA, UK, EU, UAE, BD)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Form -->
+                    <div class="lg:col-span-7 bg-jet-950 border border-white/10 rounded-2xl p-6 sm:p-8">
+                        <form id="project-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Your Name *</label>
+                                    <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-jet-900 border border-white/10 text-white text-sm focus:outline-none focus:border-crimson-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Work Email *</label>
+                                    <input type="email" required placeholder="john@company.com" class="w-full px-4 py-3 rounded-xl bg-jet-900 border border-white/10 text-white text-sm focus:outline-none focus:border-crimson-500 transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Primary Goal</label>
+                                    <select class="w-full px-4 py-3 rounded-xl bg-jet-900 border border-white/10 text-white text-sm focus:outline-none focus:border-crimson-500 transition-colors">
+                                        <option>Facebook &amp; Meta Ads Scaling</option>
+                                        <option>Instagram Growth &amp; Reels Funnel</option>
+                                        <option>SEO Optimization &amp; Traffic</option>
+                                        <option>New Website Opening &amp; Launch</option>
+                                        <option>Full-Stack Growth Retainer</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Website URL (Optional)</label>
+                                    <input type="text" placeholder="https://yourbrand.com" class="w-full px-4 py-3 rounded-xl bg-jet-900 border border-white/10 text-white text-sm focus:outline-none focus:border-crimson-500 transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Project Details &amp; Revenue Goals *</label>
+                                <textarea rows="3" required placeholder="Tell me about your business, current monthly traffic/ad spend, and target growth goals..." class="w-full px-4 py-3 rounded-xl bg-jet-900 border border-white/10 text-white text-sm focus:outline-none focus:border-crimson-500 transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-crimson-600 to-crimson-500 hover:from-crimson-500 hover:to-crimson-600 text-white font-semibold text-sm tracking-wide shadow-lg shadow-crimson-600/30 transition-all active:scale-[0.99]">
+                                Send Growth Inquiry &rarr;
+                            </button>
+                        </form>
+
+                        <!-- Confirmation Message Box (No alert()) -->
+                        <div id="form-success" class="hidden text-center py-8">
+                            <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto mb-4 text-2xl">&#10003;</div>
+                            <h3 class="font-display text-3xl text-white tracking-wide mb-2">INQUIRY RECEIVED</h3>
+                            <p class="text-neutral-400 text-sm max-w-md mx-auto mb-6">
+                                Thank you for reaching out. Md. Tarikul Islam will review your brand details and respond within 24 hours with next steps.
+                            </p>
+                            <button type="button" id="reset-form-btn" class="px-5 py-2 rounded-lg bg-jet-800 hover:bg-jet-700 text-xs font-semibold text-white border border-white/10">
+                                Send Another Message
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 py-10 bg-jet-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+            <div class="flex items-center gap-3">
+                <span class="font-display text-lg text-white tracking-wider">MD. TARIKUL ISLAM</span>
+                <span>&bull;</span>
+                <span>Digital Marketing Specialist &amp; Growth Strategist</span>
+            </div>
+            <div>
+                &copy; <span id="year"></span> ProfessionalDigitalMarketer.com. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- CASE STUDY DETAIL MODAL -->
+    <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-jet-900 border border-white/15 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeCaseModal()" aria-label="Close Modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-jet-800 hover:bg-crimson-600 text-white flex items-center justify-center transition-colors">&times;</button>
+            <span id="modal-tag" class="inline-block px-3 py-1 rounded-full bg-crimson-600/20 border border-crimson-500/40 text-crimson-500 text-xs font-bold uppercase tracking-wider mb-3"></span>
+            <h3 id="modal-title" class="font-display text-3xl sm:text-4xl text-white tracking-wide mb-1"></h3>
+            <div id="modal-metric" class="font-display text-2xl text-crimson-500 mb-4"></div>
+            <p id="modal-desc" class="text-neutral-300 text-sm leading-relaxed mb-6"></p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeCaseModal()" class="px-4 py-2 rounded-lg bg-jet-800 text-xs font-semibold text-neutral-300 hover:text-white">Close</button>
+                <a href="#contact" onclick="closeCaseModal()" class="px-5 py-2 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-xs font-semibold text-white">Request Similar Strategy</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Case Study Category Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const caseCards = document.querySelectorAll('.case-card');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-crimson-600', 'text-white');
+                    b.classList.add('bg-jet-800', 'text-neutral-300');
+                });
+                btn.classList.add('bg-crimson-600', 'text-white');
+                btn.classList.remove('bg-jet-800', 'text-neutral-300');
+
+                const filter = btn.getAttribute('data-filter');
+                caseCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Interactive ROAS Estimator Logic
+        const slider = document.getElementById('ad-spend-slider');
+        const spendDisplay = document.getElementById('ad-spend-display');
+        const projRevenue = document.getElementById('proj-revenue');
+        const projRoas = document.getElementById('proj-roas');
+        const projConversions = document.getElementById('proj-conversions');
+        const tierBtns = document.querySelectorAll('.tier-btn');
+        let currentRoas = 4.2;
+
+        function updateCalculator() {
+            const spend = parseInt(slider.value, 10);
+            const revenue = Math.round(spend * currentRoas);
+            const conversions = Math.round(spend / 14.2);
+
+            spendDisplay.textContent = '$' + spend.toLocaleString();
+            projRevenue.textContent = '$' + revenue.toLocaleString();
+            projRoas.textContent = currentRoas.toFixed(1) + 'x';
+            projConversions.textContent = conversions.toLocaleString();
+        }
+
+        slider.addEventListener('input', updateCalculator);
+        tierBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tierBtns.forEach(b => {
+                    b.classList.remove('border-crimson-500', 'bg-crimson-900/30', 'text-white');
+                    b.classList.add('border-white/10', 'bg-jet-900', 'text-neutral-300');
+                });
+                btn.classList.add('border-crimson-500', 'bg-crimson-900/30', 'text-white');
+                btn.classList.remove('border-white/10', 'bg-jet-900', 'text-neutral-300');
+                currentRoas = parseFloat(btn.getAttribute('data-roas'));
+                updateCalculator();
+            });
+        });
+
+        // Case Study Modal Handlers
+        const modal = document.getElementById('case-modal');
+        function openCaseModal(title, tag, metric, desc) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-tag').textContent = tag;
+            document.getElementById('modal-metric').textContent = metric;
+            document.getElementById('modal-desc').textContent = desc;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeCaseModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeCaseModal();
+        });
+
+        // Contact Form Submission Feedback
+        const form = document.getElementById('project-form');
+        const successBox = document.getElementById('form-success');
+        const resetBtn = document.getElementById('reset-form-btn');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            form.classList.add('hidden');
+            successBox.classList.remove('hidden');
+        });
+        resetBtn.addEventListener('click', () => {
+            form.reset();
+            successBox.classList.add('hidden');
+            form.classList.remove('hidden');
+        });
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
